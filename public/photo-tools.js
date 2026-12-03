@@ -68,25 +68,11 @@
   }
   function attach() {
     scheduled = false;
-    const hero = document.querySelector('.hero');
-    const heroBg = document.getElementById('heroBg');
-    if (hero && heroBg && !hero.querySelector('.yruz-hero-enlarge')) {
-      const badge = document.createElement('span');
-      badge.className = 'yruz-photo-enlarge yruz-hero-enlarge';
-      badge.setAttribute('role','button');badge.tabIndex=0;
-      badge.setAttribute('aria-label','Voir la photographie d’accueil en grand');badge.title='Agrandir le fond d’accueil';badge.textContent='⛶';
-      const show = event => {
-        event.preventDefault();event.stopPropagation();
-        const background = heroBg.style.backgroundImage || getComputedStyle(heroBg).backgroundImage;
-        const match = background.match(/^url\(["']?(.*?)["']?\)$/);
-        if (match && safe(match[1])) open(match[1],'Photographie d’accueil — YRUZPHOTO');
-      };
-      badge.addEventListener('click',show);
-      badge.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ')show(event)});
-      hero.appendChild(badge);
-    }
+    // V86: Do not add a fullscreen control over the homepage hero.
     for (const img of getTargets()) {
       applyFrame(img);
+      // Service cards are decorative previews: keep their Studio crop, but no enlarge button.
+      if (img.closest('.service-visual')) continue;
       if (img.dataset.yruzZoomAttached === 'yes') continue;
       const box = img.parentElement;
       if (!box || box.closest('.mans-filmstrip, .cms-carousel-thumbs, .pd-detail-thumbs') || (document.getElementById('pd-book') && img.closest('#pd-detail'))) continue;

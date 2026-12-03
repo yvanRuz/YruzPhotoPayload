@@ -1000,3 +1000,106 @@ body:not(.subpage) .hero{height:100svh;min-height:0;max-height:none;}
   .services-combined-page .services-page{padding-bottom:55px;}
 }
 @media (prefers-reduced-motion:reduce){.scroll-hint-v85{transition:none!important;}}
+
+
+/* V86 — Editorial clean-up, intentional interaction and hover treatments. */
+/* No fullscreen shortcut over the homepage image; the hero arrows stay usable. */
+.hero .yruz-hero-enlarge { display:none !important; }
+
+/* Carousel controls: symmetric buttons around one centered, draggable progress bar. */
+.portfolio-v42 .carousel-controls {
+  display:grid !important;
+  grid-template-columns:42px minmax(0,320px) 42px;
+  justify-content:center !important;
+  align-items:center;
+  column-gap:clamp(12px,3vw,34px) !important;
+  max-width:min(100%,560px) !important;
+  margin:8px auto 22px !important;
+  padding-inline:12px !important;
+}
+.portfolio-v42 .carousel-controls .scroll-label,
+.portfolio-v42 .carousel-controls .carousel-counter,
+.portfolio-v42 .carousel-controls .dots { display:none !important; }
+.portfolio-v42 .carousel-controls > button {width:42px;height:42px;margin:0;justify-self:center;}
+.portfolio-v42 .carousel-controls .rotation-dial {
+  grid-column:2;
+  grid-row:1;
+  display:block;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  margin:0;
+}
+.portfolio-v42 .carousel-controls #prevCard { grid-column:1;grid-row:1; }
+.portfolio-v42 .carousel-controls #nextCard { grid-column:3;grid-row:1; }
+@media (max-width:600px) {
+  .portfolio-v42 .carousel-controls {
+    grid-template-columns:40px minmax(0,1fr) 40px;
+    column-gap:12px !important;
+    max-width:min(100%,355px) !important;
+  }
+  .portfolio-v42 .carousel-controls > button { width:40px;height:40px; }
+}
+
+/* Clear, restrained hover affordance for the primary navbar call-to-action. */
+header nav a.nav-cta {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,
+             background-color .28s ease,color .28s ease,border-color .28s ease;
+}
+header nav a.nav-cta::before {
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.18) 50%,transparent 75%);
+  transform:translateX(-140%);
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+header nav a.nav-cta:hover,
+header nav a.nav-cta:focus-visible {
+  transform:translateY(-3px);
+  background-color:#f0f7fc;
+  border-color:#f0f7fc;
+  color:#071827;
+  box-shadow:0 12px 30px rgba(0,5,12,.27),0 0 22px rgba(177,218,241,.20);
+}
+header nav a.nav-cta:hover::before,
+header nav a.nav-cta:focus-visible::before {transform:translateX(140%);}
+header nav a.nav-cta:focus-visible {outline:2px solid #d5ecfa;outline-offset:3px;}
+
+/* Contact has one proper headline, followed by the form and direct contact options. */
+.contact-page .contact {padding-top:55px;}
+.contact-page .contact h1 {
+  font:800 clamp(50px,6vw,90px)/.94 'Barlow Condensed',Impact,sans-serif;
+  margin:18px 0;
+}
+.contact-links {display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;}
+.contact-links .email {max-width:100%;overflow-wrap:anywhere;}
+.contact-instagram {
+  flex:0 0 45px;width:45px;height:45px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,229,247,.54);border-radius:50%;
+  background:rgba(22,52,72,.5);color:#eaf7fd;
+  transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.contact-instagram svg {height:21px;width:21px;display:block;}
+.contact-instagram:hover,.contact-instagram:focus-visible {
+  transform:translateY(-3px);background:#eff7fd;color:#092031;border-color:#fff;
+  box-shadow:0 9px 22px rgba(0,0,0,.24);
+}
+.contact-instagram:focus-visible {outline:2px solid #e5f5ff;outline-offset:3px;}
+
+/* Services: no magnifier, just a subtle photo-only hover zoom. */
+.services-board .service-visual {overflow:hidden;}
+.services-board .service-visual .yruz-photo-enlarge {display:none!important;}
+.services-board .service-visual img {
+  scale:1;transition:scale .62s cubic-bezier(.2,1,.3,1),filter .5s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .services-board .service-column:hover .service-visual img,
+  .services-board .service-visual:hover img {scale:1.045;}
+}
+@media (prefers-reduced-motion:reduce) {
+  header nav a.nav-cta,header nav a.nav-cta::before,
+  .contact-instagram,.services-board .service-visual img{transition:none!important;}
+}
