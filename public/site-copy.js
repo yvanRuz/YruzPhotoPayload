@@ -4,7 +4,20 @@
  // Old demo value is no longer a valid contact address. Preserve any custom Studio address.
  if(!s.contact_email || s.contact_email.toLowerCase().trim()==='contact@yruzphoto.fr') s.contact_email='ruzyvan@gmail.com';
  const text=(sel,val)=>{if(typeof val!=='string'||!val.trim())return;document.querySelectorAll(sel).forEach(el=>el.textContent=val)};
- const image=(sel,url)=>{if(typeof url!=='string'||! /^(?:https?:\/\/|\/api\/media\/|\/assets\/|assets\/)/.test(url))return;document.querySelectorAll(sel).forEach(el=>{el.src=url;el.loading='lazy'})};
+ const initial=window.YRUZ_INITIAL_PAGE;
+ const studioServices=Boolean(initial && (initial.key==='services' ? initial.page : initial.key==='accueil' ? initial.related?.services : null));
+ const studioStory=Boolean(initial && initial.key==='accueil' && initial.related?.histoire);
+ const image=(sel,url)=>{
+   if(typeof url!=='string'||! /^(?:https?:\/\/|\/api\/media\/|\/assets\/|assets\/)/.test(url))return;
+   document.querySelectorAll(sel).forEach(el=>{
+     if(el.getAttribute('src')===url)return; // same photo: do not download it twice
+     const inServicesPage=Boolean(el.closest('.services-page'));
+     el.loading=inServicesPage?'eager':'lazy';
+     el.decoding='async';
+     if(inServicesPage)el.fetchPriority='high';
+     el.src=url;
+   });
+ };
  const urlSafe=url=>{
    if(typeof url!=='string'||!url.trim())return null;
    const v=url.trim();
@@ -30,16 +43,18 @@
  for(const type of ['photo','video','design']){
    const idx={photo:1,video:2,design:3}[type];
    const scope='.services-board .service-column:nth-child('+idx+')';
-   image(scope+' .service-visual img',s['service_'+type+'_image_url']);
+   if(!studioServices)image(scope+' .service-visual img',s['service_'+type+'_image_url']);
    text(scope+' .service-caption',s['service_'+type+'_caption']);
    link(scope+' .service-link',s['service_'+type+'_cta_url'],s['service_'+type+'_cta_label']);
  }
  // Histoire: l'animation horizontale n'est pas modifiée
  for(let i=1;i<=3;i++){
    const scope='.story-panel:nth-child('+i+')';
-   image(scope+' .story-photo img',s['story_image_'+i+'_url']);
-   text(scope+' .story-copy h2',s['story_title_'+i]);
-   text(scope+' .story-copy p',s['story_text_'+i]);
+   if(!studioStory)image(scope+' .story-photo img',s['story_image_'+i+'_url']);
+   if(!studioStory){
+     text(scope+' .story-copy h2',s['story_title_'+i]);
+     text(scope+' .story-copy p',s['story_text_'+i]);
+   }
  }
  // Boutons, navigation et réseaux
  const nav={nav_home_label:'index.html',nav_portfolio_label:'portfolio.html',nav_services_label:'tarifs.html',nav_equipment_label:'equipement.html',nav_contact_label:'contact.html'};

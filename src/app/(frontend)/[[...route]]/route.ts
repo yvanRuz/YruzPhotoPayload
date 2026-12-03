@@ -21,7 +21,7 @@ function escapeAttr(value: string): string {
 
 // Replace the stock service images in the server response BEFORE the browser parses the HTML.
 // The old approach rendered Unsplash images first and swapped them after /cms-content resolved.
-function renderServiceImages(html: string, page: any): string {
+function renderServiceImages(html: string, page: any, visibleNow = false): string {
   const cards = Array.isArray(page?.serviceCards) ? page.serviceCards : []
   let index = 0
   // Both homepage and Services use their own img attribute order (alt before src on homepage).
@@ -32,6 +32,9 @@ function renderServiceImages(html: string, page: any): string {
     const alt = typeof card?.image?.alt === 'string' ? card.image.alt : ''
     let result = original.replace(/\bsrc="[^"]*"/, `src="${escapeAttr(url)}"`)
     if (alt) result = result.replace(/\balt="[^"]*"/, `alt="${escapeAttr(alt)}"`)
+    // Services page: cards appear close to the initial viewport. The same cards
+    // on the homepage are far below the fold and should remain lazy.
+    result = result.replace(/>$/, ` loading="${visibleNow ? 'eager' : 'lazy'}" decoding="async"${visibleNow && index === 1 ? ' fetchpriority="high"' : ''}>`)
     return result
   })
 }
@@ -60,7 +63,7 @@ export async function GET(_request: Request, { params }: any) {
       const content = await getStudioContent()
       const page: any = content.pages?.[key]
       const published = page?.published !== false ? page ?? null : null
-      if (key === 'services' && published) html = renderServiceImages(html, published)
+      if (key === 'services' && published) html = renderServiceImages(html, published, true)
       const related: Record<string, any> = {}
       if (key === 'accueil') {
         for (const relatedKey of ['services', 'histoire']) {
@@ -71,7 +74,14 @@ export async function GET(_request: Request, { params }: any) {
         if (related.histoire) html = renderStoryImages(html, related.histoire)
         // The browser starts downloading the published hero, not the stock background.
         const hero = Array.isArray(published?.heroImages) ? published.heroImages.map((item:any) => imageUrl(item?.url)).find(Boolean) : ''
-        if (hero) html = html.replace('</head>', `<link rel="preload" as="image" href="${escapeAttr(hero)}" fetchpriority="high"></head>`)
+        if (hero) {
+          // Start downloading and painting the published hero before data.js / site-config.js
+          // finish their separate database requests. No temporary stock image.
+          const firstPaint = `background-image:url(&quot;${escapeAttr(hero)}&quot;)`
+          html = html.replace('<div class="hero-background" id="heroBg"></div>',
+            `<div class="hero-background" id="heroBg" style="${firstPaint}"></div>`)
+          html = html.replace('</head>', `<link rel="preload" as="image" href="${escapeAttr(hero)}" fetchpriority="high"></head>`)
+        }
       }
       // Bootstrap all visible homepage blocks in one server response; no late stock-image swap.
       const bootstrap = { key, page: published, related, navigation: content.navigation }

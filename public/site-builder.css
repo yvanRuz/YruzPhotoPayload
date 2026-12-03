@@ -46,3 +46,30 @@
 /* V82: retirer les bandeaux de demonstration sur l'ensemble des pages publiques.
    L'en-tete principal est deja fixe en haut par style.css. */
 body > .demo, body .demo { display:none !important; }
+
+
+/* V83 - Ne pas superposer de legendes aux photographies publiques.
+   Les champs restent dans le Studio et les titres des projets restent visibles. */
+#histoire .story-photo > span,
+#histoire .story-small-note,
+.cms-image-text-media > span,
+.cms-photo-grid-item > span,
+.cms-slide-caption,
+.service-caption,
+#yruz-photo-viewer figcaption { display: none !important; }
+
+/* V83 - Icone Instagram vectorielle, sans chargement de police externe.
+   Le libelle accessible du lien dans le HTML est conserve. */
+header nav a.nav-instagram {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  min-width:35px; min-height:35px; font-size:0 !important; line-height:1;
+  opacity:.88; color:#e7f2fc;
+}
+header nav a.nav-instagram::before {
+  content:""; display:block; flex:none; width:19px; height:19px;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M17.5%206.5h.01%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M17.5%206.5h.01%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+header nav a.nav-instagram:hover { color:#fff; opacity:1; }
+header nav a.nav-instagram:focus-visible { outline:2px solid #c0e8ff; outline-offset:3px; border-radius:7px; }

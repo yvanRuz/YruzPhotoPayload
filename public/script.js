@@ -27,20 +27,37 @@ const heroImages=(initialHero.length ? initialHero : window.YRUZ_SITE_CONFIG?.ho
 let heroIndex=0;
 let heroDrawn=false;
 window.yruzSetHeroImages = function (urls) { if (!Array.isArray(urls) || !urls.length || (urls.length===heroImages.length && urls.every((url,i)=>url===heroImages[i]))) return; heroImages.splice(0, heroImages.length, ...urls); heroIndex = 0; drawHero(); };
+const heroReady=new Map();
+let heroRequest=0;
+function prefetchHero(url){
+  if(!url)return Promise.resolve();
+  if(heroReady.has(url))return heroReady.get(url);
+  const result=new Promise((resolve,reject)=>{
+    const picture=new Image();
+    picture.onload=()=>resolve();
+    picture.onerror=()=>reject(new Error('Hero image unavailable'));
+    picture.decoding='async';
+    picture.src=url;
+  });
+  heroReady.set(url,result);
+  return result;
+}
 function drawHero(){
   const bg=document.getElementById('heroBg');
   if(!bg||!heroImages.length)return;
-  // The first CMS image must not be delayed by the old 150 ms crossfade.
-  if(!heroDrawn){
-    bg.style.backgroundImage=`url("${heroImages[heroIndex]}")`;
+  const url=heroImages[heroIndex];
+  const ticket=++heroRequest;
+  const paint=()=>{
+    if(ticket!==heroRequest)return;
+    bg.style.backgroundImage=`url("${url}")`;
     bg.style.opacity='1';
+  };
+  if(!heroDrawn){
+    paint(); // server-rendered image is already in place; no additional fade
     heroDrawn=true;
   }else{
-    bg.style.opacity='.5';
-    setTimeout(()=>{
-      bg.style.backgroundImage=`url("${heroImages[heroIndex]}")`;
-      bg.style.opacity='1';
-    },150);
+    // Preserve the previous image until the requested one has loaded.
+    prefetchHero(url).then(paint).catch(paint);
   }
   const counter=document.getElementById('heroCounter');
   if(counter)counter.textContent=`${String(heroIndex+1).padStart(2,'0')} / ${String(heroImages.length).padStart(2,'0')}`;
@@ -53,6 +70,12 @@ function changeHero(delta){
 document.getElementById('nextHero')?.addEventListener('click',()=>changeHero(1));
 document.getElementById('prevHero')?.addEventListener('click',()=>changeHero(-1));
 drawHero();
+// Warm up only the next hero after the critical image gets priority.
+if(heroImages.length>1 && !navigator.connection?.saveData){
+  const warm=()=>prefetchHero(heroImages[1]).catch(()=>{});
+  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2500});
+  else setTimeout(warm,1000);
+}
 
 let mode='photo';
 let projects=carouselItems(mode);
@@ -66,6 +89,16 @@ let dragDial=null;
 let dialInertiaFrame=0;
 
 const stage=document.getElementById('stage');
+let stageNear=false;
+if(stage && 'IntersectionObserver' in window){
+  const nearObserver=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    stageNear=true;
+    nearObserver.disconnect();
+    if(cards.length)renderCarousel();
+  },{rootMargin:'500px 0px'});
+  nearObserver.observe(stage);
+}else stageNear=true;
 const dots=document.getElementById('dots');
 const timeline=document.querySelector('.carousel-timeline');
 const progressBar=document.getElementById('carouselProgress');
@@ -151,6 +184,11 @@ function renderCarousel(value=activeValue){
       mirror=.1+.08*Math.max(0,.8-extra);
       state='backrow';
     }
+    // Prepare the selected card and its neighbours as soon as the carousel is in view.
+    if(mag<=1.2 && stageNear){
+      const image=card.querySelector('.card-shell img');
+      if(image && image.loading==='lazy'){image.loading='eager';image.fetchPriority=state==='current'?'high':'auto';}
+    }
     card.classList.toggle('is-current',state==='current');
     card.classList.toggle('is-neighbour',state==='neighbour');
     card.classList.toggle('is-backrow',state==='backrow');
@@ -217,13 +255,13 @@ function mountCards(){
     shell.className='card-shell';
 
     const image=document.createElement('img');
-    image.src=p.cover;
     image.alt=p.title;
-    // Fetch the two neighbouring cards on each side before the first rotation.
-    // This prevents stutters when the back row is brought to the foreground.
-    image.loading=Math.abs(distanceFromCenter(i,0))<=2.35?'eager':'lazy';
+    // IMPORTANT: set loading/priority BEFORE src or the browser starts downloading
+    // all carousel images immediately, competing with the homepage hero.
+    image.loading='lazy';
     image.decoding='async';
-    if(image.loading==='eager')image.fetchPriority=i===0?'high':'auto';
+    image.fetchPriority='low';
+    image.src=p.cover;
     shell.appendChild(image);
 
     const txt=document.createElement('span');
