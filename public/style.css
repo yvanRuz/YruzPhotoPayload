@@ -1157,3 +1157,54 @@ header nav a.nav-cta:focus-visible {outline:2px solid #d5ecfa;outline-offset:3px
 @media(prefers-reduced-motion:reduce){
   .contact-page .contact-service-option,.services-single-cta .btn{transition:none!important}
 }
+
+
+/* YRUZPHOTO V88 — fixed navigation layout, zero reflow from CMS/language initialization. */
+@media (min-width:851px) {
+  #header{column-gap:clamp(12px,2vw,24px)}
+  #header nav{margin-left:auto;margin-right:94px;flex-shrink:0;gap:clamp(12px,1.9vw,28px)}
+  #header>.yruz-lang-switch{
+    position:absolute;right:clamp(25px,6vw,105px);top:50%;
+    transform:translateY(-50%);margin:0;
+  }
+  #header nav a:not(.nav-cta):not(.nav-instagram){
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:40px;padding:0!important;border:0!important;
+    position:relative;white-space:nowrap;flex-shrink:0;
+  }
+  #header nav a:not(.nav-cta):not(.nav-instagram):nth-child(1){min-width:66px}
+  #header nav a:not(.nav-cta):not(.nav-instagram):nth-child(2){min-width:91px}
+  #header nav a:not(.nav-cta):not(.nav-instagram):nth-child(3){min-width:80px}
+  #header nav a:not(.nav-cta):not(.nav-instagram):nth-child(4){min-width:79px}
+  #header nav a:not(.nav-cta):not(.nav-instagram).active::after{
+    content:'';position:absolute;left:8px;right:8px;bottom:2px;height:2px;
+    border-radius:1px;background:#fff;pointer-events:none;
+  }
+  #header nav a.nav-cta{
+    display:inline-flex;align-items:center;justify-content:center;
+    text-align:center;min-width:clamp(190px,19vw,268px);white-space:nowrap;
+  }
+  #header nav a.nav-instagram{white-space:nowrap;flex-shrink:0}
+}
+@media (min-width:851px) and (max-width:1180px){
+  #header{padding-left:clamp(18px,3vw,45px);padding-right:clamp(18px,3vw,45px)}
+  #header nav{gap:clamp(6px,1vw,12px);margin-right:82px}
+  #header>.yruz-lang-switch{right:clamp(18px,3vw,45px)}
+  #header nav a:not(.nav-cta):not(.nav-instagram){font-size:9px;letter-spacing:.07em}
+  #header nav a.nav-cta{min-width:180px;padding-inline:12px;font-size:9px;letter-spacing:.04em}
+}
+/* Footer icon: same subtle midnight-blue treatment as other icon buttons. */
+.footer .footer-instagram{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:43px;height:43px;min-width:43px;border-radius:50%;
+  border:1px solid rgba(173,205,225,.35);background:rgba(18,48,67,.28);
+  color:#e4edf6;text-decoration:none;letter-spacing:normal;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+.footer .footer-instagram svg{display:block;width:20px;height:20px;flex:none}
+.footer .footer-instagram:hover,.footer .footer-instagram:focus-visible{
+  transform:translateY(-2px);background:rgba(42,83,106,.65);
+  border-color:rgba(216,236,249,.8);text-decoration:none;
+}
+.footer .footer-instagram:focus-visible{outline:2px solid #d5ecfa;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.footer .footer-instagram{transition:none!important}}

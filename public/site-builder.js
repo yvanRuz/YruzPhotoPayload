@@ -257,19 +257,34 @@
     if (!nav) return;
     const root = document.querySelector('header nav'); if (!root) return;
     if (Array.isArray(nav.links) && nav.links.length) {
-      const old = [...root.querySelectorAll('a')].filter(a => !a.classList.contains('nav-cta') && !a.classList.contains('nav-instagram'));
-      const before = old[0] || root.querySelector('.nav-cta');
-      const fragment = document.createDocumentFragment();
+      const existing = [...root.querySelectorAll('a')].filter(a => !a.classList.contains('nav-cta') && !a.classList.contains('nav-instagram'));
       const currentPath = location.pathname.split('/').pop() || 'index.html';
-      nav.links.forEach(item => {
-        const href = safeLink(item.url); if (!href || !item.label || /(?:^|\/)equipement\.html(?:[?#]|$)/i.test(href)) return;
-        const a = document.createElement('a'); a.href = href; a.textContent = chooseText(item.label,item.labelEn,item.labelPtBr);
-        if (href.split(/[?#]/)[0] === currentPath || (currentPath === 'index.html' && href === 'index.html#accueil')) a.classList.add('active');
+      const links = nav.links.map(item => {
+        const href = safeLink(item.url);
+        if (!href || !item.label || /(?:^|\/)equipement\.html(?:[?#]|$)/i.test(href)) return null;
+        return {
+          href,
+          label: chooseText(item.label, item.labelEn, item.labelPtBr),
+          active: href.split(/[?#]/)[0] === currentPath || (currentPath === 'index.html' && href === 'index.html#accueil'),
+          newTab: Boolean(item.newTab)
+        };
+      }).filter(Boolean);
+      // Updating existing anchors in place preserves the original header layout
+      // and the listeners attached by the mobile menu (no visible movement).
+      const before = root.querySelector('.nav-cta');
+      links.forEach((item, index) => {
+        let a = existing[index];
+        if (!a) {
+          a = document.createElement('a');
+          root.insertBefore(a, before);
+        }
+        if (a.getAttribute('href') !== item.href) a.href = item.href;
+        if (a.textContent !== item.label) a.textContent = item.label;
+        a.classList.toggle('active', item.active);
         if (item.newTab) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-        fragment.append(a);
+        else { a.removeAttribute('target'); a.removeAttribute('rel'); }
       });
-      root.insertBefore(fragment, before);
-      old.forEach(a => a.remove());
+      existing.slice(links.length).forEach(a => a.remove());
     }
     updateButton('header nav .nav-cta', chooseText(nav.ctaLabel,nav.ctaLabelEn,nav.ctaLabelPtBr), nav.ctaUrl);
     updateButton('footer .footer-contact', chooseText(nav.footerContactLabel,nav.footerContactLabelEn,nav.footerContactLabelPtBr), nav.footerContactUrl);

@@ -373,3 +373,18 @@
 #pd-intro {display:none !important;}
 .pd-intro {justify-content:flex-start;}
 .pd-intro h1 {margin-top:0;}
+
+
+/* V88 — Instagram icon in Pokédex footer. */
+.pd-footer .footer-instagram{
+  width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(173,205,225,.35);border-radius:50%;
+  background:rgba(18,48,67,.3);color:#e4edf6;text-decoration:none;
+  transition:background .22s ease,border-color .22s ease;
+}
+.pd-footer .footer-instagram svg{width:20px;height:20px;display:block}
+.pd-footer .footer-instagram:hover,.pd-footer .footer-instagram:focus-visible{
+  background:rgba(42,83,106,.65);border-color:#d6e8f4;
+}
+.pd-footer .footer-instagram:focus-visible{outline:2px solid #d5ecfa;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.pd-footer .footer-instagram{transition:none!important}}
