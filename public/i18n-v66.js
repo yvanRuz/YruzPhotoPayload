@@ -1335,6 +1335,9 @@
     ['Je suis Yvan, Content Manager pour la FFSA : Photographe / Vidéaste / Graphiste.',
      'Sou Yvan, gestor de conteúdo da FFSA — fotógrafo / videomaker / designer gráfico.']
   );
+  // V87 — French Contact multi-select option label.
+  pairs.push(['DOMAINES SOUHAITÉS','SERVICES YOU NEED']);
+  ptPairs.push(['DOMAINES SOUHAITÉS','ÁREAS DE INTERESSE']);
   const normalized = s => String(s||'').replace(/\s+/g,' ').trim();
   const dict = new Map(pairs.map(([fr,en])=>[normalized(fr),en]));
   const ptDict = new Map(ptPairs.map(([fr,pt])=>[normalized(fr),pt]));

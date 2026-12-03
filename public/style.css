@@ -1103,3 +1103,57 @@ header nav a.nav-cta:focus-visible {outline:2px solid #d5ecfa;outline-offset:3px
   header nav a.nav-cta,header nav a.nav-cta::before,
   .contact-instagram,.services-board .service-visual img{transition:none!important;}
 }
+
+
+/* YRUZPHOTO V87 — Contact choices and single Services call-to-action */
+.contact-page .contact-service-picker{
+  min-width:0;margin:0;padding:0;border:0;
+}
+.contact-page .contact-service-picker legend{
+  padding:0;margin-bottom:12px;color:#dbeaf3;
+  font-size:10px;font-weight:700;letter-spacing:1.55px;
+}
+.contact-page .contact-service-options{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.contact-page .contact-service-option{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:53px;padding:12px 10px;position:relative;
+  border:1px solid rgba(146,178,198,.36);border-radius:11px;
+  background:rgba(14,42,59,.65);color:#e1eff8;
+  font-size:11px;font-weight:700;letter-spacing:1.15px;
+  cursor:pointer;transition:border-color .22s,background .22s,transform .22s;
+}
+.contact-page .contact-service-option:hover{
+  border-color:rgba(217,235,246,.76);transform:translateY(-2px);
+}
+.contact-page .contact-service-option input[type="checkbox"]{
+  position:absolute;opacity:0;width:1px;height:1px;
+}
+.contact-page .contact-service-indicator{
+  display:grid;place-items:center;flex:none;width:17px;height:17px;
+  border:1px solid #7694aa;border-radius:4px;background:rgba(2,15,26,.42);
+}
+.contact-page .contact-service-indicator::after{
+  content:'✓';font-size:12px;color:#071724;opacity:0;
+}
+.contact-page .contact-service-option:has(input:checked){
+  border-color:#cfe4f1;background:rgba(74,114,141,.30);
+}
+.contact-page .contact-service-option input:checked + .contact-service-indicator{
+  background:#e9f4fb;border-color:#e9f4fb;
+}
+.contact-page .contact-service-option input:checked + .contact-service-indicator::after{opacity:1}
+.contact-page .contact-service-option:has(input:focus-visible){outline:2px solid #d6ebfa;outline-offset:3px}
+.services-single-cta{display:flex;justify-content:center;align-items:center;margin:42px auto 10px;padding:0 12px}
+.services-single-cta .btn{min-width:min(100%,285px);text-align:center;transition:transform .28s,box-shadow .28s,background .28s}
+.services-single-cta .btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.32)}
+@media(max-width:540px){
+  .contact-page .contact-service-options{grid-template-columns:1fr;gap:9px}
+  .contact-page .contact-service-option{justify-content:flex-start;padding:12px 15px;min-height:48px}
+  .services-single-cta{margin-top:32px}
+  .services-single-cta .btn{width:100%;max-width:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-page .contact-service-option,.services-single-cta .btn{transition:none!important}
+}

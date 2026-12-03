@@ -22,13 +22,14 @@ const carouselItems = kind => Array.isArray(featuredCards[kind]) ? featuredCards
 })) : projectsForMode(kind);
 let photos = projectsForMode('photo');
 const mansProject = (window.YRUZ_PROJECTS || []).find(p => p.id === 'mans-nuit');
+// Only the first published image is displayed on the homepage (V87).
+// Keep the initial server-rendered Studio image; never fall back to a gallery carousel.
 const initialHero=(initialHome?.heroImages||[]).map(item=>item?.url).filter(Boolean);
-const heroImages=(initialHero.length ? initialHero : window.YRUZ_SITE_CONFIG?.homeImages?.length ? window.YRUZ_SITE_CONFIG.homeImages : [photos[0]?.gallery?.[1]||photos[0]?.cover,photos[0]?.gallery?.[2]||photos[0]?.cover]).filter(Boolean);
-let heroIndex=0;
-let heroDrawn=false;
-window.yruzSetHeroImages = function (urls) { if (!Array.isArray(urls) || !urls.length || (urls.length===heroImages.length && urls.every((url,i)=>url===heroImages[i]))) return; heroImages.splice(0, heroImages.length, ...urls); heroIndex = 0; drawHero(); };
-const heroReady=new Map();
+const fallbackHero=window.YRUZ_SITE_CONFIG?.homeImages?.[0] || photos[0]?.gallery?.[1] || photos[0]?.cover;
+const heroImages=[initialHero[0] || fallbackHero].filter(Boolean);
 let heroRequest=0;
+let heroDrawn=false;
+const heroReady=new Map();
 function prefetchHero(url){
   if(!url)return Promise.resolve();
   if(heroReady.has(url))return heroReady.get(url);
@@ -45,7 +46,7 @@ function prefetchHero(url){
 function drawHero(){
   const bg=document.getElementById('heroBg');
   if(!bg||!heroImages.length)return;
-  const url=heroImages[heroIndex];
+  const url=heroImages[0];
   const ticket=++heroRequest;
   const paint=()=>{
     if(ticket!==heroRequest)return;
@@ -53,29 +54,21 @@ function drawHero(){
     bg.style.opacity='1';
   };
   if(!heroDrawn){
-    paint(); // server-rendered image is already in place; no additional fade
+    paint();
     heroDrawn=true;
-  }else{
-    // Preserve the previous image until the requested one has loaded.
+  }else if(!bg.style.backgroundImage.includes(url)){
+    // Do not show the old default image during a late Studio update.
     prefetchHero(url).then(paint).catch(paint);
   }
-  const counter=document.getElementById('heroCounter');
-  if(counter)counter.textContent=`${String(heroIndex+1).padStart(2,'0')} / ${String(heroImages.length).padStart(2,'0')}`;
 }
-function changeHero(delta){
-  if(!heroImages.length)return;
-  heroIndex=(heroIndex+delta+heroImages.length)%heroImages.length;
+window.yruzSetHeroImages=function(urls){
+  if(!Array.isArray(urls))return;
+  const first=urls.find(url=>typeof url==='string'&&url.trim());
+  if(!first || heroImages[0]===first)return;
+  heroImages.splice(0,heroImages.length,first);
   drawHero();
-}
-document.getElementById('nextHero')?.addEventListener('click',()=>changeHero(1));
-document.getElementById('prevHero')?.addEventListener('click',()=>changeHero(-1));
+};
 drawHero();
-// Warm up only the next hero after the critical image gets priority.
-if(heroImages.length>1 && !navigator.connection?.saveData){
-  const warm=()=>prefetchHero(heroImages[1]).catch(()=>{});
-  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2500});
-  else setTimeout(warm,1000);
-}
 
 let mode='photo';
 let projects=carouselItems(mode);
