@@ -550,7 +550,7 @@ function render(){
  $('#editorTitle').textContent=isMedia?'Médiathèque':isProjects?'Projets Photo / Vidéo / Graphisme':isLinks?'Menu et liens du site':pageNames[selection];
  $('#crumb').textContent=isProjects?'PORTFOLIO / PROJETS':isMedia?'PHOTOGRAPHIES / BIBLIOTHÈQUE':isLinks?'NAVIGATION / LIENS':'PAGES DU SITE / '+pageNames[selection].toUpperCase();
  $('#editorSubtitle').textContent=isProjects?'Crée et modifie chaque réalisation par univers.':isMedia?'Importer, organiser et réutiliser tes photos sans quitter le Studio.':isLinks?'Tous les boutons et liens principaux depuis un seul endroit.':'Textes, sections et photographies : tout est modifiable ici.';
- $('#viewLive').href={accueil:'/index.html',portfolio:'/portfolio.html',services:'/tarifs.html',histoire:'/index.html#mon-histoire',equipement:'/equipement.html',contact:'/contact.html',pokedex:'/pokedex.html',links:'/index.html'}[selection]||'/portfolio.html';
+ $('#viewLive').href={accueil:'/index.html',portfolio:'/portfolio.html',services:'/tarifs.html',histoire:'/index.html#mon-histoire',equipement:'/tarifs.html#equipement',contact:'/contact.html',pokedex:'/pokedex.html',links:'/index.html'}[selection]||'/portfolio.html';
  if($('#devicePreviewDialog').open) syncDevicePreviewPage();
  $('#saveBtn').hidden=(isMedia||isProjects)&&!dirty;
  $('.main-layout').classList.toggle('library-layout',isMedia||isProjects);

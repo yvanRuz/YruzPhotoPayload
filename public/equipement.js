@@ -2,9 +2,16 @@
 // Retain the original equipment page if Studio content is unavailable or unpublished.
 let items=Array.isArray(window.YRUZ_GEAR)?window.YRUZ_GEAR:[];
 try {
- const response=await fetch('/cms-content?page=equipement',{cache:'no-store',signal:AbortSignal.timeout(5000)});
- if(response.ok){
-  const data=await response.json();const page=data?.page;
+ let data=null;
+ const boot=window.YRUZ_INITIAL_PAGE;
+ if(boot?.key==='services' && Object.prototype.hasOwnProperty.call(boot.related||{},'equipement')) {
+  data={page:boot.related.equipement};
+ }else{
+  const response=await fetch('/cms-content?page=equipement',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+  if(response.ok)data=await response.json();
+ }
+ if(data){
+  const page=data?.page;
   if(page?.equipmentCustomized===true&&Array.isArray(page.equipmentItems)){
    const safeImage=url=>/^(https?:\/\/[^\s<>"'`]+|\/api\/media\/[^\s<>"'`]+|\/?assets\/[^\s<>"'`]+)$/i.test(String(url||''))?url:'';
    items=page.equipmentItems.map((row,i)=>({

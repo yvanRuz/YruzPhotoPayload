@@ -977,3 +977,26 @@ body:not(.subpage).yruz-motion-ready .yruz-text-reveal.yruz-text-visible::after{
 
 /* On narrow screens retain the collection category without squeezing the card title. */
 @media (max-width:767px){.catalog-collection-card .catalog-collection-count{display:none}}
+
+
+/* V85 — Public unification of Services + Equipment, editorial clean-up. */
+/* Hero ends at the viewport fold, including on tall desktop screens. */
+body:not(.subpage) .hero{height:100svh;min-height:0;max-height:none;}
+.scroll-hint-v85{bottom:22px;left:50%;transform:translateX(-50%);width:36px;height:68px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;opacity:.82;transition:opacity .25s ease, transform .25s ease;}
+.scroll-hint-v85 .scroll-hint-track{height:38px;width:1px;background:linear-gradient(to bottom,transparent,#f4f9ff 65%,#f4f9ff);display:block;}
+.scroll-hint-v85 .scroll-hint-chevron{display:block;width:9px;height:9px;border-bottom:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg);}
+.scroll-hint-v85:hover,.scroll-hint-v85:focus-visible{opacity:1;transform:translate(-50%,5px);}
+.scroll-hint-v85:focus-visible{outline:2px solid #d5e8f4;outline-offset:3px;border-radius:20px;}
+.services-combined-page .services-page{max-width:1550px;padding-bottom:75px;}
+.services-combined-page .services-heading h1{margin-top:0;}
+.services-combined-page .services-equipment-block{margin:clamp(72px,9vw,135px) auto 0;padding:clamp(50px,7vw,100px) 0 0;max-width:none;border-top:1px solid rgba(187,218,237,.18);scroll-margin-top:94px;}
+.services-combined-page .services-equipment-block .equip-intro h2{font:900 clamp(56px,6.8vw,105px)/.95 'Barlow Condensed',Impact,sans-serif;letter-spacing:.005em;margin:12px 0;color:#f5f8fc;}
+.services-combined-page .services-equipment-block .equip-intro h2 em{font-style:normal;color:#eff5f8;}
+.services-combined-page .services-equipment-block .equip-layout{align-items:start;}
+.services-combined-page .equip-modal{z-index:151;}
+@media (max-width:767px){
+  .services-combined-page .services-equipment-block{margin-top:65px;padding-top:45px;}
+  .services-combined-page .services-equipment-block .equip-intro h2{font-size:clamp(46px,12vw,76px);}
+  .services-combined-page .services-page{padding-bottom:55px;}
+}
+@media (prefers-reduced-motion:reduce){.scroll-hint-v85{transition:none!important;}}

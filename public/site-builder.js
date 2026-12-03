@@ -107,7 +107,7 @@
     services: { title: '.services-heading h1', intro: '.services-heading p' },
     histoire: { title: '.story-intro .story-copy h2', intro: '.story-intro .story-copy p' },
     contact: { title: 'main h1', intro: 'main .contact-page-intro p' },
-    equipement: { title: 'main h1', intro: 'main .equip-intro p' },
+    equipement: { title: '#equipement .equip-intro h2', intro: '#equipement .equip-intro p' },
   };
   const mount = pageKey => {
     const existing = document.querySelector(`[data-cms-page="${pageKey}"]`);
@@ -118,7 +118,7 @@
     else if (pageKey === 'portfolio') anchor = document.querySelector('.catalog-heading');
     else if (pageKey === 'services') anchor = document.querySelector('.services-hero');
     else if (pageKey === 'contact') { anchor = document.querySelector('main'); method = 'beforeend'; }
-    else if (pageKey === 'equipement') { anchor = document.querySelector('main'); method = 'beforeend'; }
+    else if (pageKey === 'equipement') { anchor = document.querySelector('#equipement'); method = 'beforeend'; }
     if (!anchor) return null;
     const wrapper = document.createElement('div');
     wrapper.className = 'cms-sections'; wrapper.dataset.cmsPage = pageKey;
@@ -149,10 +149,11 @@
       // Les traductions du Studio restent appliquees aux autres textes, mais ne
       // remplacent jamais ce logotype par une longue description multiligne.
       if (key === 'accueil') replaceText(selectors.title, 'YRUZPHOTO');
+      else if (key === 'services') replaceText(selectors.title, String(data.heading || '').replace(/[.。]+\s*$/, ''));
       else replaceText(selectors.title, data.heading);
       replaceText(selectors.intro, data.intro);
     }
-    const bottomSelector = { portfolio: '.catalog-bottom a', services: '.services-cta a', equipement: '.equip-bottom a' }[key];
+    const bottomSelector = { portfolio: '.catalog-bottom a' }[key];
     if (bottomSelector) updateButton(bottomSelector, data.bottomButtonLabel, data.bottomButtonUrl);
     if (key === 'accueil') {
       updateButton('.hero-actions .btn.light', data.mainButtonLabel, data.mainButtonUrl);
@@ -261,7 +262,7 @@
       const fragment = document.createDocumentFragment();
       const currentPath = location.pathname.split('/').pop() || 'index.html';
       nav.links.forEach(item => {
-        const href = safeLink(item.url); if (!href || !item.label) return;
+        const href = safeLink(item.url); if (!href || !item.label || /(?:^|\/)equipement\.html(?:[?#]|$)/i.test(href)) return;
         const a = document.createElement('a'); a.href = href; a.textContent = chooseText(item.label,item.labelEn,item.labelPtBr);
         if (href.split(/[?#]/)[0] === currentPath || (currentPath === 'index.html' && href === 'index.html#accueil')) a.classList.add('active');
         if (item.newTab) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
@@ -277,7 +278,7 @@
   };
   const currentFile = location.pathname.split('/').pop() || 'index.html';
   const currentPage = ({ 'index.html': 'accueil', 'portfolio.html': 'portfolio', 'tarifs.html': 'services', 'contact.html': 'contact', 'equipement.html': 'equipement' })[currentFile];
-  const pages = currentPage === 'accueil' ? ['accueil', 'histoire', 'services'] : currentPage ? [currentPage] : ['portfolio'];
+  const pages = currentPage === 'accueil' ? ['accueil', 'histoire', 'services'] : currentPage === 'services' ? ['services', 'equipement'] : currentPage ? [currentPage] : ['portfolio'];
   const cache=new Map();
   let navigationCache=null;
   const reapply=()=>{
@@ -310,6 +311,13 @@
     // Projects in dynamic CMS sections still need their catalog, if configured.
     const needsProjects = (initial.page?.sections || []).some(section => section.type === 'carrouselProjets');
     if (needsProjects) load(currentPage, true);
+    if (currentPage === 'services') {
+      // The equipment editor remains independent, but the public page is unified.
+      if (Object.prototype.hasOwnProperty.call(initial.related || {}, 'equipement')) {
+        cache.set('equipement', {page: initial.related.equipement, projects: []});
+        applyPage('equipement', initial.related.equipement, []);
+      } else load('equipement', false);
+    }
     if (currentPage === 'accueil') {
       for (const relatedKey of ['histoire', 'services']) {
         if (Object.prototype.hasOwnProperty.call(initial.related || {}, relatedKey)) {

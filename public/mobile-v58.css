@@ -478,3 +478,18 @@
   .equip-page #equipGrid .equip-item { padding:8px !important; }
   .equip-page #equipGrid .equip-spec-button { padding:9px 5px !important; font-size:10px !important; }
 }
+
+
+/* V85 — Keep the hero neatly on the fold even on phones. */
+@media screen and (max-width:767px){
+  body:not(.subpage) .hero{height:100svh;min-height:0;max-height:none;padding:90px var(--yruz-mobile-gutter,20px) 102px;}
+  .scroll-hint-v85{display:flex;bottom:15px;left:50%;width:36px;height:57px;transform:translateX(-50%);font-size:0;gap:6px;}
+  .scroll-hint-v85 .scroll-hint-track{display:block;height:30px;}
+  .scroll-hint-v85 .scroll-hint-chevron{display:block;}
+  .services-combined-page .services-equipment-block{padding-left:0;padding-right:0;}
+}
+@media screen and (max-width:767px) and (max-height:620px){
+  body:not(.subpage) .hero{padding-top:62px;padding-bottom:70px;}
+  body:not(.subpage) .hero h1{font-size:clamp(48px,12vw,75px);}
+  .scroll-hint-v85{bottom:7px;}
+}

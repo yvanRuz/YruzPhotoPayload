@@ -56,6 +56,7 @@ export async function GET(_request: Request, { params }: any) {
   const result = await params
   const name = Array.isArray(result?.route) ? result.route.join('/') : ''
   if (!allowed.has(name)) return new Response('Not found', { status: 404 })
+  if (name === 'equipement.html') return NextResponse.redirect(new URL('/tarifs.html#equipement', _request.url), 308)
   let html = await fs.readFile(path.join(process.cwd(), 'public', 'site', name || 'index.html'), 'utf8')
   const key = pageKeys[name]
   if (key) {
@@ -65,6 +66,10 @@ export async function GET(_request: Request, { params }: any) {
       const published = page?.published !== false ? page ?? null : null
       if (key === 'services' && published) html = renderServiceImages(html, published, true)
       const related: Record<string, any> = {}
+      if (key === 'services') {
+        const gear: any = content.pages?.equipement
+        related.equipement = gear?.published !== false ? gear ?? null : null
+      }
       if (key === 'accueil') {
         for (const relatedKey of ['services', 'histoire']) {
           const relatedPage: any = content.pages?.[relatedKey]
