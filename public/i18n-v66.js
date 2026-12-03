@@ -9,7 +9,8 @@
     ['PARLONS DE VOTRE PROJET','LET’S TALK ABOUT YOUR PROJECT'],['↗   PARLONS DE VOTRE PROJET','↗   LET’S TALK ABOUT YOUR PROJECT'],['PARLONS DE VOTRE PROJET ↗','LET’S TALK ABOUT YOUR PROJECT ↗'],
     ['PHOTOGRAPHE & VIDÉASTE','PHOTOGRAPHER & FILMMAKER'],['Basé à Paris, passionné de Sport Automobile et de musique,','Based in Paris, passionate about motorsport and music,'],['je fais des photos et des vidéos pour capturer des émotions.','I create photos and films to capture emotions.'],
     ['MES TRAVAUX ↗','MY WORK ↗'],['MES TRAVAUX  ↗','MY WORK ↗'],['MES TRAVAUX','MY WORK'],['MON ÉQUIPEMENT  ↗','MY GEAR ↗'],['MON ÉQUIPEMENT ↗','MY GEAR ↗'],['DÉFILER ↓','SCROLL ↓'],
-    ['YRUZPHOTO — MON HISTOIRE','YRUZPHOTO — MY STORY'],['01 — LE PARCOURS','01 — THE JOURNEY'],['DÉFILER POUR DÉCOUVRIR →','SCROLL TO DISCOVER →'],['01 / LE DÉBUT','01 / THE BEGINNING'],['CHAPITRE 01','CHAPTER 01'],['CHAPITRE 02 — LA PASSION','CHAPTER 02 — THE PASSION'],['CHAPITRE 03 — AUJOURD’HUI','CHAPTER 03 — TODAY'],['CHAPITRE 03 — AUJOURD\'HUI','CHAPTER 03 — TODAY'],
+    ['PLAYLIST','PLAYLIST'],['COLLECTION','COLLECTION'],['GALERIE','GALLERY'],['LES VIDÉOS','THE VIDEOS'],['MON MATÉRIEL','MY GEAR'],
+    ['MON PARCOURS','MY JOURNEY'],['YRUZPHOTO — MON HISTOIRE','YRUZPHOTO — MY STORY'],['01 — LE PARCOURS','01 — THE JOURNEY'],['DÉFILER POUR DÉCOUVRIR →','SCROLL TO DISCOVER →'],['01 / LE DÉBUT','01 / THE BEGINNING'],['CHAPITRE 01','CHAPTER 01'],['CHAPITRE 02 — LA PASSION','CHAPTER 02 — THE PASSION'],['CHAPITRE 03 — AUJOURD’HUI','CHAPTER 03 — TODAY'],['CHAPITRE 03 — AUJOURD\'HUI','CHAPTER 03 — TODAY'],
     ["TOUT PART D'UN REGARD.",'IT ALL STARTS WITH A LOOK.'],['TOUT PART','IT ALL STARTS'],["D'UN REGARD.",'WITH A LOOK.'],['LE MOUVEMENT.','MOTION.'],["L'ÉMOTION.",'EMOTION.'],['LA SUITE', 'THE STORY'],["S'ÉCRIT.",'GOES ON.'],['PREMIERS REGARDS — IMAGE ILLUSTRATIVE','FIRST LOOKS — ILLUSTRATIVE IMAGE'],['SPORT AUTOMOBILE — LE MANS','MOTORSPORT — LE MANS'],['AU PLUS PRÈS DES ÉMOTIONS','CLOSE TO THE EMOTIONS'],['CHAQUE IMAGE A UNE HISTOIRE.','EVERY IMAGE TELLS A STORY.'],
     ["Photographier, c'est apprendre à remarquer ce que les autres ne voient pas toujours.",'Photography means learning to notice what others may overlook.'],["Du sport automobile à la musique, l'envie de capturer une atmosphère et de raconter l'instant.",'From motorsport to music, a passion for capturing atmospheres and telling the story of a moment.'],['Une nouvelle rencontre, un projet, un moment à saisir. Et toujours la même curiosité.','A new encounter, a new project, a moment to capture. Always driven by curiosity.'],['DÉCOUVRIR MES PROJETS ↗','EXPLORE MY PROJECTS ↗'],['PHOTOGRAPHIE & VIDÉO','PHOTOGRAPHY & VIDEO'],
     ['TRAVAUX RÉCENTS','RECENT WORK'],['MES TRAVAUX EN IMAGES','MY WORK IN IMAGES'],['Reportages photo, films et créations graphiques : des images qui racontent une histoire, quel que soit leur format.','Photography, films and graphic design: images that tell a story, whatever the medium.'],['TOUT VOIR ↗','VIEW ALL ↗'],['TOUT VOIR — TOUS LES PROJETS ↗','VIEW ALL — EVERY PROJECT ↗'],['FAIRE TOURNER','ROTATE'],['PHOTO / VIDÉO / DESIGN','PHOTO / VIDEO / DESIGN'],
@@ -149,6 +150,7 @@
   );
   // V69 — Traductions professionnelles de l’interface en portugais brésilien.
   const ptPairs = [
+    ['PLAYLIST','PLAYLIST'],['COLLECTION','COLEÇÃO'],['GALERIE','GALERIA'],['LES VIDÉOS','OS VÍDEOS'],['MON MATÉRIEL','MEU EQUIPAMENTO'],
   [
     "ACCUEIL",
     "INÍCIO"
@@ -240,6 +242,10 @@
   [
     "DÉFILER ↓",
     "ROLAR ↓"
+  ],
+  [
+    "MON PARCOURS",
+    "MINHA TRAJETÓRIA"
   ],
   [
     "YRUZPHOTO — MON HISTOIRE",
@@ -1282,6 +1288,12 @@
   function translateDynamic(value) {
     let match;
     if (lang==='pt-BR') {
+      if((match=/^·\s*(\d+)\s+(PHOTOS?|VIDÉOS?|VISUELS?)$/i.exec(value))) {
+        const n=Number(match[1]),word=match[2].toUpperCase();
+        const type=word.startsWith('VID')?(n===1?'VÍDEO':'VÍDEOS'):
+          word.startsWith('VIS')?(n===1?'IMAGEM':'IMAGENS'):(n===1?'FOTO':'FOTOS');
+        return `· ${n} ${type}`;
+      }
       if((match=/^(\d+)\s+VISUELS?\s*[·•]\s*CLIQUEZ POUR AGRANDIR$/i.exec(value)))return `${match[1]} IMAGENS · CLIQUE PARA AMPLIAR`;
       if((match=/^(\d+)\s+PHOTOS?\s*(?:[·•]\s*(\d+)\s+VIDÉOS?)?$/i.exec(value)))return `${match[1]} ${Number(match[1])===1?'FOTO':'FOTOS'}${match[2]?' · '+match[2]+' '+(Number(match[2])===1?'VÍDEO':'VÍDEOS'):''}`;
       if((match=/^(\d+)\s+ÉQUIPEMENTS?$/i.exec(value)))return `${match[1]} EQUIPAMENTOS`;
@@ -1290,6 +1302,12 @@
       if((match=/^Agrandir la photo\s+(\d+)(?:\s+sur\s+(\d+))?$/i.exec(value)))return `Ampliar foto ${match[1]}${match[2]?' de '+match[2]:''}`;
       if((match=/^Lire la vidéo\s+(.+)$/i.exec(value)))return `Reproduzir vídeo: ${match[1]}`;
       return null;
+    }
+    if((match=/^·\s*(\d+)\s+(PHOTOS?|VIDÉOS?|VISUELS?)$/i.exec(value))) {
+      const n=Number(match[1]),word=match[2].toUpperCase();
+      const type=word.startsWith('VID')?(n===1?'VIDEO':'VIDEOS'):
+        word.startsWith('VIS')?(n===1?'IMAGE':'IMAGES'):(n===1?'PHOTO':'PHOTOS');
+      return `· ${n} ${type}`;
     }
     if((match=/^(\d+)\s+VISUELS?\s*[·•]\s*CLIQUEZ POUR AGRANDIR$/i.exec(value)))return `${match[1]} IMAGES · CLICK TO ENLARGE`;
     if((match=/^(\d+)\s+PHOTOS?\s*(?:[·•]\s*(\d+)\s+VIDÉOS?)?$/i.exec(value)))return `${match[1]} ${Number(match[1])===1?'PHOTO':'PHOTOS'}${match[2]?' · '+match[2]+' '+(Number(match[2])===1?'VIDEO':'VIDEOS'):''}`;

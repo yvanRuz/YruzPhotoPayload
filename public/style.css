@@ -877,3 +877,103 @@ body:not(.subpage).yruz-motion-ready .yruz-text-reveal.yruz-text-visible::after{
 .footer .footer-home-return:hover .footer-home-return-icon{transform:translateY(-3px);background:rgba(231,244,255,.18)}
 .footer .footer-home-return:focus-visible{outline:2px solid #bde4fc;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.footer .footer-home-return,.footer .footer-home-return-icon{transition:none!important}}
+
+
+/* V84 — Editorial cleanup: headings and imagery take priority over filler copy. */
+/* Keep the sole portfolio CTA easy to find, with a tactile but restrained reaction. */
+.portfolio-v42 .home-portfolio-switch .top-view-all {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:auto; min-width:154px; min-height:49px; padding:13px 25px;
+  border:1px solid rgba(226,246,255,.92); border-radius:999px;
+  background:linear-gradient(135deg,#f6fbff,#d6e9f4);
+  color:#092336; font:800 11px/1.1 Inter,Arial,sans-serif;
+  letter-spacing:1.55px; white-space:nowrap; text-decoration:none;
+  box-shadow:0 10px 24px rgba(0,8,18,.27),0 0 0 1px rgba(243,252,255,.17),0 0 25px rgba(166,217,246,.13);
+  opacity:1; transform:translateY(0);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,background .3s ease;
+}
+.portfolio-v42 .home-portfolio-switch .top-view-all::after {
+  content:""; position:absolute; inset:-70% auto -70% -60%; width:43%;
+  transform:skewX(-19deg); pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  transition:left .52s cubic-bezier(.22,1,.36,1);
+}
+.portfolio-v42 .home-portfolio-switch .top-view-all:hover,
+.portfolio-v42 .home-portfolio-switch .top-view-all:focus-visible {
+  opacity:1; transform:translateY(-3px);
+  background:linear-gradient(135deg,#fff,#e0f3ff);
+  box-shadow:0 16px 31px rgba(0,8,18,.36),0 0 31px rgba(162,213,244,.27);
+}
+.portfolio-v42 .home-portfolio-switch .top-view-all:hover::after,
+.portfolio-v42 .home-portfolio-switch .top-view-all:focus-visible::after {left:125%;}
+.portfolio-v42 .home-portfolio-switch .top-view-all:focus-visible {
+  outline:2px solid #fff; outline-offset:4px;
+}
+
+/* Story heading now matches 'Mes travaux', rather than a tiny chapter number. */
+.story .story-topline {padding:clamp(23px,3vw,40px) clamp(22px,6vw,95px) 9px;align-items:center;gap:25px;}
+.story .story-section-heading {position:relative;min-width:0;}
+.story .story-section-heading h2 {
+  font:800 clamp(43px,5.8vw,76px)/.94 'Barlow Condensed',Impact,sans-serif;
+  letter-spacing:-.3px; margin:0 0 15px; color:#f4f7fb;
+}
+.story .story-section-heading .rule {width:74px;height:3px;background:linear-gradient(90deg,#fff,#c6e3f5 65%,transparent);}
+.story .story-progress-label {font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:1.4px;color:#c9e2f2;}
+.story .story-bottomline {justify-content:center;padding:11px 22px 18px;}
+.story .story-bottomline .story-meter {width:min(280px,45vw);max-width:280px;flex:none;}
+/* No empty space from the removed taglines or duplicate button. */
+.portfolio-v42 .section-top {margin-bottom:20px;}
+.catalog-page .catalog-toolbar {justify-content:flex-start;}
+.catalog-page .catalog-heading {margin-bottom:28px;}
+.catalog-page .catalog-heading h1 {margin-bottom:0;}
+.catalog-page .catalog-bottom {justify-content:flex-end;}
+@media (max-width:767px) {
+  .portfolio-v42 .home-portfolio-switch .top-view-all {
+    align-self:stretch; width:100%; min-height:48px; margin-top:1px;
+  }
+  .story .story-topline {padding:29px var(--yruz-mobile-gutter,20px) 12px;gap:12px;}
+  .story .story-section-heading h2 {font-size:clamp(42px,11vw,62px);margin-bottom:12px;}
+  .story .story-progress-label {font-size:9px;letter-spacing:.6px;text-align:right;max-width:100px;}
+  .story .story-bottomline {padding:8px 20px 20px;}
+  .story .story-bottomline .story-meter {width:min(260px,64vw);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-v42 .home-portfolio-switch .top-view-all,
+  .portfolio-v42 .home-portfolio-switch .top-view-all::after {transition:none!important;}
+}
+
+
+/* V84 — Chaque carte de portfolio represente une galerie / playlist / collection. */
+.catalog-collection-card .catalog-collection-chip {
+ position:absolute;z-index:4;top:15px;left:15px;right:auto;
+ display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 30px);
+ padding:9px 11px;border:1px solid rgba(218,239,250,.66);border-radius:11px;
+ background:rgba(5,22,34,.81);backdrop-filter:blur(11px);
+ color:#eff9ff;box-shadow:0 6px 21px rgba(0,0,0,.24);
+ font:700 9px/1.2 Inter,Arial,sans-serif;letter-spacing:.8px;
+ pointer-events:none;transition:background .28s ease,border-color .28s ease,transform .28s ease;
+}
+.catalog-collection-card .catalog-collection-chip svg {flex:none;width:18px;height:18px}
+.catalog-collection-card .catalog-collection-chip span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catalog-collection-card:hover .catalog-collection-chip,
+.catalog-collection-card:focus-visible .catalog-collection-chip {
+ transform:translateY(-2px);background:rgba(17,51,72,.96);border-color:#eff9ff;
+}
+/* An enlarged image icon suggests a direct media player, not a grouped portfolio project. */
+.catalog-collection-card .yruz-photo-enlarge {display:none!important}
+/* All collection categories lead to a detail page; never show a direct-play circle. */
+.catalog-collection-card .yruz-video-card-play {display:none!important}
+/* Keep the filmstrip and play controls on the project detail page. */
+@media (max-width:767px){
+ .catalog-collection-card .catalog-collection-chip {
+  top:7px;left:7px;max-width:calc(100% - 14px);gap:4px;padding:5px 6px;
+  border-radius:7px;font-size:clamp(6px,1.52vw,8px);letter-spacing:0;
+  backdrop-filter:none;background:rgba(5,22,34,.9);
+ }
+ .catalog-collection-card .catalog-collection-chip svg {width:13px;height:13px}
+}
+@media (prefers-reduced-motion:reduce){.catalog-collection-card .catalog-collection-chip{transition:none!important}}
+
+/* On narrow screens retain the collection category without squeezing the card title. */
+@media (max-width:767px){.catalog-collection-card .catalog-collection-count{display:none}}

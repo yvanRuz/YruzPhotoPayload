@@ -133,7 +133,7 @@
     services:{servicesKicker:'.services-heading .eyebrow',servicesIntro:'.services-heading p'},
     equipement:{equipmentKicker:'.equip-kicker',equipmentIntro:'.equip-intro p'},
     contact:{contactKicker:'.contact-page-intro .eyebrow',contactIntro:'.contact-page-intro p'},
-    histoire:{storyTopLeft:'.story-topline > span:nth-child(1)',storyTopCenter:'.story-topline > span:nth-child(2)',storyHint:'.story-progress-label',storyBottomLeft:'.story-bottomline > span:first-child'},
+    histoire:{storyHint:'.story-progress-label'}, // Decorative chapter labels deliberately removed in V84
   };
   const applyTextSlots = (key, values) => {
     const allowed=textSlots[key]||{};
