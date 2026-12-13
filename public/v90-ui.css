@@ -148,3 +148,20 @@ body:not(.subpage) #contact.home-contact-compact{
 @media (prefers-reduced-motion:reduce){
   #header nav a.nav-instagram,#header nav a.nav-linkedin{transition:none!important}
 }
+
+
+/* YRUZPHOTO V92b — Une seule icone Instagram dans le menu.
+   Certains navigateurs ou scripts generent deux rendus de l'icone.
+   On neutralise leurs enfants visuels et on dessine une unique icone SVG.
+   Le lien et son nom accessible restent inchanges. */
+#header nav a.nav-instagram > * {
+  display: none !important;
+}
+#header nav a.nav-instagram::before {
+  content: "";
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e4f2fb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.4'/%3E%3Ccircle cx='12' cy='12' r='4.3'/%3E%3Ccircle cx='17.7' cy='6.4' r='1' fill='%23e4f2fb' stroke='none'/%3E%3C/svg%3E");
+}
