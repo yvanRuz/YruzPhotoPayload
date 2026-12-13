@@ -1338,6 +1338,17 @@
   // V87 — French Contact multi-select option label.
   pairs.push(['DOMAINES SOUHAITÉS','SERVICES YOU NEED']);
   ptPairs.push(['DOMAINES SOUHAITÉS','ÁREAS DE INTERESSE']);
+  // V90 — New Services tabs, descriptions, labels and contact presentation.
+  pairs.push(
+    ['MON MATÉRIEL','MY EQUIPMENT'],['ÉCHANGEONS.','LET’S CONNECT.'],['PARIS · FRANCE','PARIS · FRANCE'],
+    ['Photo, vidéo et design : Couvrir un événement, raconter une histoire et livrer des contenus prêts à être diffusés.','Photography, video and design: cover an event, tell a story and deliver content ready to share.'],
+    ['Action / reportage','Action / reportage'],['Ambiance','Atmosphere'],['Long Formats','Long-form films'],['Podcast','Podcast'],['Miniature','Thumbnail'],['Habillage','Visual branding'],['Charte Graphique','Brand guidelines'],['Affiche','Poster']
+  );
+  ptPairs.push(
+    ['MON MATÉRIEL','MEU EQUIPAMENTO'],['ÉCHANGEONS.','VAMOS CONVERSAR.'],['PARIS · FRANCE','PARIS · FRANÇA'],
+    ['Photo, vidéo et design : Couvrir un événement, raconter une histoire et livrer des contenus prêts à être diffusés.','Fotografia, vídeo e design: cobrir um evento, contar uma história e entregar conteúdos prontos para publicação.'],
+    ['Action / reportage','Ação / reportagem'],['Portrait','Retrato'],['Ambiance','Ambiente'],['Ours','Primeira montagem'],['Reportage','Reportagem'],['Inside','Bastidores'],['Interview','Entrevista'],['Long Formats','Longas produções'],['Podcast','Podcast'],['Miniature','Miniatura'],['Habillage','Identidade visual'],['Charte Graphique','Manual de marca'],['Affiche','Cartaz']
+  );
   const normalized = s => String(s||'').replace(/\s+/g,' ').trim();
   const dict = new Map(pairs.map(([fr,en])=>[normalized(fr),en]));
   const ptDict = new Map(ptPairs.map(([fr,pt])=>[normalized(fr),pt]));

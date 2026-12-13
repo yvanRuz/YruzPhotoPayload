@@ -34,9 +34,10 @@ const defaultNavigation = {
     { label: 'SERVICES', url: 'tarifs.html', enabled: true, newTab: false },
     { label: 'CONTACT', url: 'contact.html', enabled: true, newTab: false },
   ],
-  ctaLabel: 'PARLONS DE VOTRE PROJET',
+  ctaLabel: 'CONTACT',
   ctaUrl: 'contact.html',
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/yruzphoto/',
+  linkedinUrl: 'https://fr.linkedin.com/in/yvan-ruz-9b1330228',
   footerContactLabel: 'CONTACT',
   footerContactUrl: 'contact.html',
 }
@@ -289,7 +290,7 @@ export function sanitizeStudio(raw: unknown): StudioRecord {
   const inputPages = input.pages || {}
   const navigation = {
     links: (Array.isArray(nav.links) ? nav.links : initial.navigation.links as any[]).slice(0,20).map((r:any) => ({ label: str(r.label,80), labelEn: str(r.labelEn,120), labelPtBr: str(r.labelPtBr,120), url: url(r.url), enabled: bool(r.enabled), newTab: r.newTab === true })).filter((r:any) => r.label && r.url),
-    ctaLabel: str(nav.ctaLabel,140), ctaLabelEn: str(nav.ctaLabelEn,160), ctaLabelPtBr: str(nav.ctaLabelPtBr,160), ctaUrl: url(nav.ctaUrl), instagramUrl: url(nav.instagramUrl),
+    ctaLabel: str(nav.ctaLabel,140), ctaLabelEn: str(nav.ctaLabelEn,160), ctaLabelPtBr: str(nav.ctaLabelPtBr,160), ctaUrl: url(nav.ctaUrl), instagramUrl: url(nav.instagramUrl), linkedinUrl: url(nav.linkedinUrl) || 'https://fr.linkedin.com/in/yvan-ruz-9b1330228',
     footerContactLabel: str(nav.footerContactLabel,80), footerContactLabelEn: str(nav.footerContactLabelEn,120), footerContactLabelPtBr: str(nav.footerContactLabelPtBr,120), footerContactUrl: url(nav.footerContactUrl),
   }
   const pages: Record<string, unknown> = {}

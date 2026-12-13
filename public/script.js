@@ -230,7 +230,7 @@ function mountCards(){
   if(!projects.length){
     const empty=document.createElement('div');
     empty.className='portfolio-empty-v42';
-    empty.innerHTML='<span class="portfolio-empty-kicker">À VENIR / GRAPHISME</span><strong>DE NOUVELLES CRÉATIONS<br>TRÈS BIENTÔT.</strong><p>Les projets graphiques apparaîtront ici dès leur publication dans le back-office.</p><a href="contact.html">PARLONS DE VOTRE PROJET ↗</a>';
+    empty.innerHTML='<span class="portfolio-empty-kicker">À VENIR / GRAPHISME</span><strong>DE NOUVELLES CRÉATIONS<br>TRÈS BIENTÔT.</strong><p>Les projets graphiques apparaîtront ici dès leur publication dans le back-office.</p><a href="contact.html">CONTACT ↗</a>';
     stage.append(empty);
     if(progressBar)progressBar.style.width='0%';
     if(knob)knob.style.setProperty('--dial-position','0%');

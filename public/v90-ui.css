@@ -1,0 +1,39 @@
+/* YRUZPHOTO V90 — nav, social, service selector; preserves desktop/mobile layout. */
+#header .logo{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+#header .logo .brand-mark{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;background:#102e40;border:1px solid #638198;border-radius:8px;color:#e8f6ff;font:900 16px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:0;box-shadow:0 6px 20px #0003}
+#header nav a.nav-instagram,#header nav a.nav-linkedin{width:37px;min-width:37px;height:37px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid #8daec244!important;border-radius:50%;background:#102e403b;color:#e8f4fc;transition:background .22s,border-color .22s,transform .22s}
+#header nav a.nav-instagram svg,#header nav a.nav-linkedin svg{width:18px;height:18px;display:block}
+#header nav a.nav-instagram:hover,#header nav a.nav-linkedin:hover{background:#234c67;border-color:#accbde;transform:translateY(-2px)}
+@media (min-width:851px){#header nav{gap:clamp(7px,1vw,17px)!important}#header nav a.nav-linkedin{font-size:inherit!important;letter-spacing:normal!important;min-width:37px!important}#header nav a.nav-cta{min-width:110px!important;padding:0 17px!important}#header nav a:not(.nav-cta):not(.nav-instagram):not(.nav-linkedin){min-width:initial!important}}
+@media (max-width:850px){#header nav a.nav-instagram,#header nav a.nav-linkedin{width:42px;min-width:42px;flex-shrink:0}}
+.footer .footer-linkedin,.contact-social-pair a{display:inline-flex;align-items:center;justify-content:center;width:43px;height:43px;min-width:43px;border-radius:50%;border:1px solid #adcee166;background:#12304345;color:#e4edf6;text-decoration:none;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.footer .footer-linkedin svg,.contact-social-pair svg{display:block;width:20px;height:20px}
+.footer .footer-linkedin:hover,.contact-social-pair a:hover{background:#28536a;border-color:#d8ecf9;transform:translateY(-2px)}
+.mode-switch .mode-round{display:inline-block;width:7px;height:7px;flex:none;margin-right:8px;background:currentColor;border-radius:50%;vertical-align:middle;opacity:.82}
+.mode-switch button{display:inline-flex;align-items:center;justify-content:center;gap:0}
+.services-hero .service-tab-switch{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.service-tab-switch .service-tab{cursor:pointer;min-height:48px;padding:13px 22px;border-radius:100px;border:1px solid #bfd4e059;background:#122d3e;color:#b5cddd;letter-spacing:.085em;font:750 11px/1.2 system-ui,sans-serif;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.service-tab-switch .service-tab:hover{border-color:#e1f3fc;transform:translateY(-2px)}
+.service-tab-switch .service-tab.is-active,.service-tab-switch .service-tab[aria-selected="true"]{background:#f1f8fd;border-color:#f1f8fd;color:#0c2434;box-shadow:0 6px 18px #0004}
+.services-combined-page .services-panel[hidden]{display:none!important}
+.services-combined-page #services-panel{display:block}
+.services-combined-page #equipement.services-panel{margin:0 auto;padding-top:26px;border-top:0}
+.services-combined-page .services-hero{margin-bottom:26px}
+.services-combined-page .services-single-cta .btn{text-align:center}
+.contact-direct{max-width:950px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.contact-direct h1,.contact-direct h2{margin:0;font:900 clamp(58px,8vw,130px)/.93 'Barlow Condensed',Impact,sans-serif;letter-spacing:.015em}
+.contact-direct .contact-location{font-size:12px;letter-spacing:.23em;font-weight:700;color:#b4cad9;margin:0}
+.contact-quick{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 34px}
+.contact-quick a{color:#eaf6ff;font-size:clamp(15px,2.1vw,24px);text-decoration:none;border-bottom:1px solid #98b7cb55;padding-bottom:7px;transition:border-color .22s,color .22s}
+.contact-quick a:hover{color:#fff;border-color:#fff}
+.contact-page .contact{display:block!important;max-width:none;padding:105px clamp(24px,6vw,104px) 140px}
+.contact-page .contact-direct{margin:0 auto}
+.contact-social-pair{display:flex;gap:12px}
+body:not(.subpage) #contact{display:flex;justify-content:center;text-align:left;padding-block:70px}
+body:not(.subpage) #contact .contact-direct{width:100%}
+.follow-section{padding:55px 25px!important}
+.follow-section .follow-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:15px}
+.follow-section .follow-action{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:195px;justify-content:center}
+.follow-action svg{width:19px;height:19px}
+@media(max-width:700px){.services-hero .service-tab-switch{gap:9px}.service-tab-switch .service-tab{flex:1;padding:13px 8px;min-width:140px}.contact-quick{flex-direction:column;gap:16px}.contact-page .contact{padding-top:70px;padding-bottom:95px}.contact-direct h1{font-size:clamp(53px,14vw,85px)}#header .logo .brand-mark{width:26px;height:26px;font-size:14px}.follow-section .follow-action{min-width:160px}}
+@media(prefers-reduced-motion:reduce){.service-tab,.nav-linkedin,.contact-quick a,.follow-section .follow-action{transition:none!important}}

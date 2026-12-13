@@ -257,11 +257,11 @@
     if (!nav) return;
     const root = document.querySelector('header nav'); if (!root) return;
     if (Array.isArray(nav.links) && nav.links.length) {
-      const existing = [...root.querySelectorAll('a')].filter(a => !a.classList.contains('nav-cta') && !a.classList.contains('nav-instagram'));
+      const existing = [...root.querySelectorAll('a')].filter(a => !a.classList.contains('nav-cta') && !a.classList.contains('nav-instagram') && !a.classList.contains('nav-linkedin'));
       const currentPath = location.pathname.split('/').pop() || 'index.html';
       const links = nav.links.map(item => {
         const href = safeLink(item.url);
-        if (!href || !item.label || /(?:^|\/)equipement\.html(?:[?#]|$)/i.test(href)) return null;
+        if (!href || !item.label || /(?:^|\/)equipement\.html(?:[?#]|$)/i.test(href) || /(?:^|\/)contact\.html(?:[?#]|$)/i.test(href)) return null;
         return {
           href,
           label: chooseText(item.label, item.labelEn, item.labelPtBr),
@@ -286,10 +286,12 @@
       });
       existing.slice(links.length).forEach(a => a.remove());
     }
-    updateButton('header nav .nav-cta', chooseText(nav.ctaLabel,nav.ctaLabelEn,nav.ctaLabelPtBr), nav.ctaUrl);
+    updateButton('header nav .nav-cta', chooseText('CONTACT','CONTACT','CONTATO'), 'contact.html');
     updateButton('footer .footer-contact', chooseText(nav.footerContactLabel,nav.footerContactLabelEn,nav.footerContactLabelPtBr), nav.footerContactUrl);
     const instagram = safeLink(nav.instagramUrl);
     if (instagram) document.querySelectorAll('a[href*="instagram.com/"]').forEach(a => { a.href = instagram; });
+    const linkedin = safeLink(nav.linkedinUrl);
+    if (linkedin && /^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\//i.test(linkedin)) document.querySelectorAll('a[href*="linkedin.com/"]').forEach(a => { a.href = linkedin; });
   };
   const currentFile = location.pathname.split('/').pop() || 'index.html';
   const currentPage = ({ 'index.html': 'accueil', 'portfolio.html': 'portfolio', 'tarifs.html': 'services', 'contact.html': 'contact', 'equipement.html': 'equipement' })[currentFile];

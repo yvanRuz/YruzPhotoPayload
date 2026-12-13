@@ -59,7 +59,7 @@
  // Boutons, navigation et réseaux
  const nav={nav_home_label:'index.html',nav_portfolio_label:'portfolio.html',nav_services_label:'tarifs.html',nav_equipment_label:'equipement.html',nav_contact_label:'contact.html'};
  for(const [key,target] of Object.entries(nav))text('header nav a[href="'+target+'"]',s[key]);
- link('header nav a.nav-cta',s.contact_button_url,s.contact_button_label);
+ link('header nav a.nav-cta','contact.html',null);
  link('main .contact .email',null,null);
  text('#contact h2',s.contact_title);
  text('#contact > div > p',s.contact_intro);
@@ -69,7 +69,8 @@
  }
  const instagram=urlSafe(s.instagram);
  if(instagram)document.querySelectorAll('a[href*="instagram.com/"]').forEach(el=>el.href=instagram);
- link('.follow-action',s.contact_action_url,s.contact_action_label);
+ // Social CTA labels are controlled by the published Instagram/LinkedIn buttons.
+ // Keep the SVG icons intact rather than replacing their textContent.
  // SEO pour la page d'accueil; la balise description doit exister pour être éditée
  if(document.getElementById('accueil')){
    if(s.seo_title)document.title=s.seo_title;
