@@ -61,7 +61,8 @@
  for(const [key,target] of Object.entries(nav))text('header nav a[href="'+target+'"]',s[key]);
  link('header nav a.nav-cta','contact.html',null);
  link('main .contact .email',null,null);
- text('#contact h2',s.contact_title);
+ // Keep the compact homepage contact title stable; other pages still use their Studio copy.
+ if(!document.getElementById('accueil')) text('#contact h2',s.contact_title);
  text('#contact > div > p',s.contact_intro);
  text('.contact-page-intro p',s.contact_intro);
  if(typeof s.contact_email==='string'&&s.contact_email.trim()){
