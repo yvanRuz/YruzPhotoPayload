@@ -96,3 +96,55 @@ body:not(.subpage) #contact.home-contact-compact{
   #header nav a.nav-cta,#contact.home-contact-compact .home-contact-detail,
   #contact.home-contact-compact .home-contact-social{transition:none!important}
 }
+
+
+/* YRUZPHOTO V92 — Social links move from the large home CTA to the header. */
+/* Re-enable the existing inline SVG icons without injecting links after load. */
+#header nav a.nav-instagram,
+#header nav a.nav-linkedin{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 36px;
+  width:36px!important;min-width:36px!important;min-height:36px!important;height:36px!important;
+  padding:0!important;opacity:1!important;
+  border:1px solid rgba(164,201,222,.38)!important;
+  border-radius:12px!important;
+  background:rgba(22,51,70,.46)!important;
+  color:#e4f2fb!important;
+  transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+#header nav a.nav-instagram svg,
+#header nav a.nav-linkedin svg{width:18px;height:18px;display:block;flex-shrink:0}
+#header nav a.nav-instagram:hover,
+#header nav a.nav-linkedin:hover{
+  background:rgba(51,98,125,.78)!important;
+  border-color:rgba(225,243,255,.82)!important;
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px rgba(0,0,0,.2);
+}
+#header nav a.nav-instagram:focus-visible,
+#header nav a.nav-linkedin:focus-visible{
+  outline:2px solid #c8e7fb;outline-offset:3px;
+}
+@media (min-width:851px){
+  #header nav{gap:clamp(7px,.8vw,14px)!important}
+  #header nav a.nav-instagram{margin-left:4px}
+  #header nav a.nav-linkedin{margin-left:-8px}
+}
+@media (max-width:850px){
+  /* Compact pair at the bottom of the mobile menu (not stacked full-width). */
+  #header nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:0}
+  #header nav>a:not(.nav-instagram):not(.nav-linkedin){grid-column:1 / -1}
+  #header nav a.nav-instagram,
+  #header nav a.nav-linkedin{
+    min-height:44px!important;height:44px!important;
+    min-width:44px!important;width:44px!important;
+    flex:none;margin:14px 0 0!important;
+  }
+  #header nav a.nav-instagram{grid-column:1;justify-self:end}
+  #header nav a.nav-linkedin{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  #header nav a.nav-instagram,#header nav a.nav-linkedin{transition:none!important}
+}
