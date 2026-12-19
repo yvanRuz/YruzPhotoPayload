@@ -74,7 +74,7 @@
  // Keep the SVG icons intact rather than replacing their textContent.
  // SEO pour la page d'accueil; la balise description doit exister pour être éditée
  if(document.getElementById('accueil')){
-   if(s.seo_title)document.title=s.seo_title;
+   if(typeof s.seo_title==='string' && s.seo_title.trim() && !/prototype|maquette/i.test(s.seo_title)) document.title=s.seo_title.trim();
    const meta=document.querySelector('meta[name="description"]');if(meta&&s.seo_description)meta.content=s.seo_description;
  }
 })();
