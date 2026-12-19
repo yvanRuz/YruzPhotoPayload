@@ -266,3 +266,12 @@ body:not(.subpage) > .footer .pokedex-secret-trigger:focus-visible{
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* V94c: make the LinkedIn glyph slightly larger (19px -> 23px).
+   Keep the surrounding button, Instagram glyph and layout unchanged. */
+#header nav a.nav-linkedin svg,
+.footer a.footer-linkedin svg,
+.contact-social-pair a.contact-linkedin svg {
+  width: 23px !important;
+  height: 23px !important;
+}
