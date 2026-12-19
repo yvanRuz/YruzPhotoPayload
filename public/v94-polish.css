@@ -251,3 +251,18 @@ body:not(.subpage) > .footer .pokedex-secret-trigger:focus-visible{
  .footer a.footer-instagram,.footer a.footer-linkedin,
  .pokedex-secret-trigger{transition:none!important}
 }
+
+/* V94b: LinkedIn monogram only; remove the secondary frame drawn INSIDE
+   the icon. Keep the shared outer button, dimensions, spacing and hover. */
+#header nav a.nav-linkedin svg rect,
+.footer a.footer-linkedin svg rect,
+.contact-social-pair a.contact-linkedin svg rect {
+  display: none !important;
+}
+#header nav a.nav-linkedin svg path,
+.footer a.footer-linkedin svg path,
+.contact-social-pair a.contact-linkedin svg path {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
