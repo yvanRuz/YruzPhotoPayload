@@ -1,0 +1,253 @@
+/* YRUZPHOTO V94 — unified public-site polish, desktop + mobile.
+   No application or CMS logic changes. */
+
+/* The wordmark remains in the header; the small decorative Y badge does not. */
+#header a.logo .brand-mark {display:none!important}
+#header a.logo{display:inline-flex;align-items:center;gap:0;white-space:nowrap}
+
+/* One coherent social icon language everywhere (header, footer, Contact). */
+#header nav a.nav-instagram,
+#header nav a.nav-linkedin,
+.footer a.footer-instagram,
+.footer a.footer-linkedin,
+.contact-social-pair a {
+  display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-sizing:border-box;
+  width:38px;min-width:38px;height:38px;min-height:38px;
+  padding:0;border:1px solid rgba(168,200,220,.44);border-radius:11px;
+  background:rgba(22,51,70,.46);color:#eaf4fb;
+  box-shadow:none;text-decoration:none;
+  transition:background .22s ease,border-color .22s ease,transform .22s ease;
+}
+#header nav a.nav-instagram svg,#header nav a.nav-linkedin svg,
+.footer a.footer-instagram svg,.footer a.footer-linkedin svg,
+.contact-social-pair a svg{display:block;width:19px;height:19px;flex-shrink:0}
+/* V92b already hides duplicate SVGs and paints exactly one Instagram icon. */
+#header nav a.nav-instagram::before{width:19px;height:19px;flex-basis:19px}
+#header nav a.nav-instagram:hover,#header nav a.nav-linkedin:hover,
+.footer a.footer-instagram:hover,.footer a.footer-linkedin:hover,
+.contact-social-pair a:hover{background:#23445a;border-color:#cfe6f5;transform:translateY(-2px);text-decoration:none}
+#header nav a.nav-instagram:focus-visible,#header nav a.nav-linkedin:focus-visible,
+.footer a.footer-instagram:focus-visible,.footer a.footer-linkedin:focus-visible,
+.contact-social-pair a:focus-visible {outline:2px solid #cfe9fa;outline-offset:3px}
+
+/* Menu desktop: CONTACT should feel like a navigation item, not an oversized CTA. */
+@media (min-width:851px){
+ #header nav a.nav-cta{
+   min-width:0!important;min-height:36px!important;height:36px;
+   padding:0 16px!important;font-size:10px;letter-spacing:.07em;
+   border-radius:999px;background:rgba(24,52,71,.34)
+ }
+ #header nav a.nav-instagram,#header nav a.nav-linkedin{
+   width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+   margin-left:0!important
+ }
+ #header nav{column-gap:clamp(8px,.86vw,17px)!important}
+}
+
+/* Services: keep the original clean, unadorned lists. No trailing ellipses. */
+#services .service-column li:empty,
+.services-page .service-column li:empty{display:none}
+
+/* Home contact and footer become one understated composition. */
+body:not(.subpage) #contact.home-contact-compact{
+  padding:44px clamp(20px,5vw,80px) 25px!important;
+  background:#081a28!important
+}
+body:not(.subpage) #contact.home-contact-compact .home-contact-inner{
+  max-width:1370px;border:0;padding:0;gap:14px;
+  flex-direction:row;align-items:center;justify-content:space-between;
+}
+body:not(.subpage) #contact.home-contact-compact h2{
+  font-size:clamp(20px,2.1vw,30px)!important;
+  letter-spacing:.065em;white-space:nowrap
+}
+body:not(.subpage) #contact.home-contact-compact .home-contact-row{gap:10px clamp(14px,2.8vw,40px)}
+body:not(.subpage) #contact.home-contact-compact .home-contact-detail{
+  min-height:32px;font-size:clamp(12px,1vw,15px);
+  font-weight:500;white-space:nowrap;border-bottom:1px solid rgba(172,205,225,.3)
+}
+body:not(.subpage) > .footer{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+  flex-wrap:nowrap;gap:12px;padding:22px clamp(20px,5vw,80px) 28px;
+  background:#081a28!important;border-top:1px solid rgba(165,200,220,.2)
+}
+body:not(.subpage) > .footer > strong{margin-right:auto;flex-basis:auto;font-size:21px}
+body:not(.subpage) > .footer .footer-home-return{
+  margin-right:12px;min-height:38px;padding:4px 13px 4px 6px;
+  border-color:rgba(172,205,225,.32);background:rgba(26,56,75,.38);
+  white-space:nowrap
+}
+body:not(.subpage) > .footer .footer-home-return-icon{
+  width:27px;height:27px;flex-basis:27px
+}
+body:not(.subpage) > .footer .pokedex-secret-trigger{
+  position:static!important;inset:auto!important;bottom:auto!important;left:auto!important;
+  transform:none;opacity:1!important;z-index:auto;
+  display:grid!important;place-items:center;flex:0 0 38px;
+  width:38px;height:38px;border-radius:11px;
+  border:1px solid rgba(168,200,220,.44);background:rgba(22,51,70,.46);
+  color:#eaf4fb;box-shadow:none;
+}
+body:not(.subpage) > .footer .pokedex-secret-trigger svg{width:23px;height:23px}
+body:not(.subpage) > .footer .pokedex-secret-trigger:hover,
+body:not(.subpage) > .footer .pokedex-secret-trigger:focus-visible{
+  transform:translateY(-2px);background:#23445a;
+  border-color:#cfe6f5;box-shadow:none;outline-offset:3px
+}
+
+@media (max-width:850px){
+ /* CONTACT belongs to the same vertical list as Accueil, Portfolio, Services. */
+ #header nav.open > a.nav-cta,#header nav > a.nav-cta{
+   grid-column:1/-1;width:100%!important;min-width:0!important;min-height:52px!important;
+   height:auto!important;margin:0!important;padding:13px 2px!important;
+   display:flex!important;justify-content:flex-start!important;align-items:center!important;
+   background:transparent!important;color:#edf6fb!important;
+   border:0!important;border-bottom:1px solid rgba(167,197,215,.27)!important;
+   border-radius:0!important;box-shadow:none!important;
+   font-size:11px!important;letter-spacing:.11em!important;
+   transform:none!important
+ }
+ #header nav a.nav-cta:hover,#header nav a.nav-cta:focus-visible{
+   color:#fff!important;background:rgba(140,184,207,.08)!important;box-shadow:none!important
+ }
+ #header nav a.nav-instagram,#header nav a.nav-linkedin{
+   width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+   border-radius:12px!important
+ }
+}
+
+/* Smartphone: remove the long dark caption panel under portfolio covers.
+   The project title sits ON the photo; the slim, attached viewing strip sits below. */
+@media screen and (max-width:767px){
+ body[data-page="catalog"] .catalog-grid,
+ body[data-page="project"] .project-next .catalog-grid{
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   gap:12px!important;align-items:stretch
+ }
+ body[data-page="catalog"] .catalog-card,
+ body[data-page="project"] .project-next .catalog-card{
+   display:block!important;position:relative!important;
+   aspect-ratio:auto!important;height:clamp(210px,58vw,266px)!important;
+   min-height:0!important;border-radius:14px!important;
+   background:#102a3c!important;border-color:rgba(154,190,212,.45)!important;
+   overflow:hidden!important
+ }
+ body[data-page="catalog"] .catalog-card .catalog-image,
+ body[data-page="project"] .project-next .catalog-card .catalog-image{
+   position:absolute!important;inset:0 0 36px 0!important;
+   border-radius:0!important;overflow:hidden!important;
+   background:#173346!important
+ }
+ body[data-page="catalog"] .catalog-card .catalog-image img,
+ body[data-page="project"] .project-next .catalog-card .catalog-image img{
+   object-fit:cover!important;filter:none!important;opacity:1!important;
+   width:100%!important;height:100%!important
+ }
+ body[data-page="catalog"] .catalog-card .catalog-image::after,
+ body[data-page="project"] .project-next .catalog-card .catalog-image::after{
+   background:linear-gradient(to top,rgba(2,13,22,.86) 0%,rgba(3,17,28,.32) 31%,transparent 65%)!important
+ }
+ body[data-page="catalog"] .catalog-card::before,
+ body[data-page="project"] .project-next .catalog-card::before{
+   content:"";position:absolute;z-index:2;bottom:0;left:0;right:0;
+   height:36px;background:#112b3d;border-top:1px solid rgba(174,209,230,.22)
+ }
+ body[data-page="catalog"] .catalog-card .catalog-meta,
+ body[data-page="project"] .project-next .catalog-card .catalog-meta{
+   position:absolute!important;left:0!important;right:0!important;
+   bottom:36px!important;top:auto!important;
+   display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+   height:auto!important;min-height:0!important;max-height:90px;
+   margin:0!important;padding:24px 10px 9px!important;
+   gap:0!important;overflow:visible!important;
+   background:linear-gradient(to top,rgba(2,14,24,.35),transparent)!important;
+   border:0!important;transform:none!important
+ }
+ body[data-page="catalog"] .catalog-card .catalog-kind,
+ body[data-page="project"] .project-next .catalog-card .catalog-kind{
+   display:none!important
+ }
+ body[data-page="catalog"] .catalog-card .catalog-title,
+ body[data-page="project"] .project-next .catalog-card .catalog-title{
+   display:-webkit-box!important;-webkit-box-orient:vertical;
+   -webkit-line-clamp:2!important;
+   white-space:normal!important;overflow:hidden!important;
+   font-family:'Barlow Condensed',Impact,sans-serif!important;
+   font-size:clamp(17px,4.7vw,23px)!important;
+   font-weight:800;line-height:1!important;letter-spacing:0!important;
+   color:white!important;text-shadow:0 2px 6px rgba(0,0,0,.7);
+   overflow-wrap:break-word!important;
+   max-height:2.1em!important
+ }
+ body[data-page="catalog"] .catalog-card .catalog-arrow,
+ body[data-page="project"] .project-next .catalog-card .catalog-arrow{
+   display:flex!important;align-items:center;justify-content:flex-end;
+   position:absolute!important;right:10px!important;bottom:-29px!important;
+   width:auto!important;min-width:0!important;height:22px!important;
+   border:0!important;border-radius:0!important;background:none!important;
+   padding:0!important;font-size:0!important;box-shadow:none!important;
+   color:#dcecf6!important;transform:none!important;z-index:4
+ }
+ body[data-page="catalog"] .catalog-card .catalog-arrow::before,
+ body[data-page="project"] .project-next .catalog-card .catalog-arrow::before{
+   content:"VOIR";font:750 10px/1 system-ui,sans-serif;
+   letter-spacing:.11em;color:inherit
+ }
+ body[data-page="catalog"] .catalog-card .catalog-arrow::after,
+ body[data-page="project"] .project-next .catalog-card .catalog-arrow::after{
+   content:"↗";font:600 16px/1 system-ui,sans-serif;margin-left:5px;color:inherit
+ }
+ body[data-page="catalog"] .catalog-card .catalog-collection-chip,
+ body[data-page="project"] .project-next .catalog-card .catalog-collection-chip{
+   max-width:calc(100% - 14px);font-size:8px!important
+ }
+ body[data-page="catalog"] .catalog-card .yruz-photo-enlarge,
+ body[data-page="project"] .project-next .catalog-card .yruz-photo-enlarge{
+   display:none!important
+ }
+ /* Footer: contact information and the discrete Pokédex icon read as one family. */
+ body:not(.subpage) #contact.home-contact-compact{padding:42px 18px 23px!important}
+ body:not(.subpage) #contact.home-contact-compact .home-contact-inner{
+   display:flex;flex-direction:column;align-items:flex-start;gap:13px
+ }
+ body:not(.subpage) #contact.home-contact-compact h2{font-size:23px!important}
+ body:not(.subpage) #contact.home-contact-compact .home-contact-row{
+   display:flex;flex-direction:column;align-items:flex-start;gap:6px
+ }
+ body:not(.subpage) #contact.home-contact-compact .home-contact-detail{
+   min-height:32px;font-size:13px;max-width:100%;overflow-wrap:anywhere;white-space:normal
+ }
+ body:not(.subpage) > .footer{
+   display:grid!important;grid-template-columns:minmax(0,1fr) repeat(3,38px);
+   gap:12px 9px!important;align-items:center!important;
+   padding:20px 18px 28px!important
+ }
+ body:not(.subpage) > .footer > strong{grid-column:1/-1;flex-basis:auto;margin:0;font-size:21px}
+ body:not(.subpage) > .footer .footer-home-return{
+   grid-column:1;justify-self:start;margin:0!important;min-width:0;max-width:100%;
+   font-size:8px!important;letter-spacing:0!important;padding:4px 8px 4px 5px!important;
+   min-height:38px
+ }
+ body:not(.subpage) > .footer .footer-home-return-icon{flex:0 0 26px;width:26px;height:26px}
+ body:not(.subpage) > .footer .footer-instagram{grid-column:2}
+ body:not(.subpage) > .footer .footer-linkedin{grid-column:3}
+ body:not(.subpage) > .footer .pokedex-secret-trigger{grid-column:4}
+ body:not(.subpage) > .footer .footer-instagram,
+ body:not(.subpage) > .footer .footer-linkedin,
+ body:not(.subpage) > .footer .pokedex-secret-trigger{
+   width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+   margin:0!important;justify-self:center
+ }
+}
+@media screen and (min-width:640px) and (max-width:767px){
+ body[data-page="catalog"] .catalog-grid,
+ body[data-page="project"] .project-next .catalog-grid{
+   grid-template-columns:repeat(3,minmax(0,1fr))!important
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ #header nav a.nav-instagram,#header nav a.nav-linkedin,
+ .footer a.footer-instagram,.footer a.footer-linkedin,
+ .pokedex-secret-trigger{transition:none!important}
+}
